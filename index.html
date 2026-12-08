@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>非叔 HappyWan 提示词画廊 · feis-happywan-prompt</title>
+<meta name="description" content="把一句大白话创意、定妆照参考图、8:1 电商详情长图或视频编辑指令，直接转化成 HappyWan 2-45 秒结构化中文提示词。">
+<style>
+  :root {
+    --bg: #070709;
+    --surface: #111115;
+    --surface-2: #18181E;
+    --surface-3: #202028;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hi: rgba(255, 255, 255, 0.2);
+    --text: #F5F5F7;
+    --sub: #A1A1AA;
+    --muted: #6E6E77;
+    --accent: #2997FF;
+    --gold: #D4A853;
+    --ok: #30D158;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(640px 420px at 18% -6%, rgba(41, 151, 255, 0.12), transparent 70%),
+      radial-gradient(560px 380px at 84% 4%, rgba(212, 168, 83, 0.09), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* 顶部导航 */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.2px;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(41, 151, 255, 0.75);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  .nav-links a {
+    color: var(--sub);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text) !important;
+  }
+
+  .nav-pill:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-hi);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 68px 0 44px;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(41, 151, 255, 0.1);
+    border: 1px solid rgba(41, 151, 255, 0.24);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: #7CC0FF;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.4px;
+  }
+
+  .hero-sub {
+    margin: 20px auto 0;
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--sub);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 38px auto 0;
+    max-width: 780px;
+  }
+
+  .metric {
+    padding: 16px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+  }
+
+  .metric-val {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: var(--text);
+  }
+
+  .metric-val span {
+    font-size: 13px;
+    color: var(--accent);
+    margin-left: 2px;
+  }
+
+  .metric-lbl {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* 筛选栏 */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0 32px;
+  }
+
+  .filter-btn {
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 200ms var(--ease);
+  }
+
+  .filter-btn:hover {
+    color: var(--text);
+    border-color: var(--border-hi);
+  }
+
+  .filter-btn.active {
+    background: var(--text);
+    color: #070709;
+    border-color: var(--text);
+    font-weight: 600;
+  }
+
+  /* 画廊网格 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 280ms var(--ease), border-color 220ms ease, box-shadow 280ms var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(41, 151, 255, 0.45);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0B0B0F;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 420ms var(--ease);
+  }
+
+  .card:hover .card-media img {
+    transform: scale(1.025);
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--sub);
+    border: 1px solid var(--border);
+  }
+
+  .chip.hi {
+    background: rgba(41, 151, 255, 0.12);
+    color: #7CC0FF;
+    border-color: rgba(41, 151, 255, 0.25);
+  }
+
+  .chip.gold {
+    background: rgba(212, 168, 83, 0.12);
+    color: #E7C278;
+    border-color: rgba(212, 168, 83, 0.26);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--sub);
+  }
+
+  /* 迷你时间轴条 */
+  .timeline-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .tl-seg {
+    flex: 1;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+    color: var(--sub);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .card-cta {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* 交给 AI Agent 板块 */
+  .agent-section {
+    margin-top: 72px;
+    padding: 36px;
+    border-radius: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+  }
+
+  .sec-head p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--sub);
+  }
+
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cmd-card {
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cmd-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cmd-text {
+    margin: 0;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #D4D4D8;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .copy-btn {
+    cursor: pointer;
+    border: 1px solid var(--border-hi);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 180ms ease;
+    flex-shrink: 0;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .copy-btn.copied {
+    background: rgba(48, 209, 88, 0.18);
+    border-color: rgba(48, 209, 88, 0.5);
+    color: #6EE787;
+  }
+
+  /* 页脚 */
+  .footer {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .footer a {
+    color: var(--sub);
+    text-decoration: none;
+  }
+
+  .footer a:hover { color: var(--text); }
+
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-mask.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 860px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    background: #121217;
+    border: 1px solid var(--border-hi);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.7);
+    padding: 28px 30px 30px;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-head h3 {
+    margin: 8px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+
+  .close-btn {
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hi);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .close-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+  .modal-block {
+    margin-top: 20px;
+  }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .block-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+
+  .user-say {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(41, 151, 255, 0.08);
+    border: 1px solid rgba(41, 151, 255, 0.22);
+    font-size: 14px;
+    line-height: 1.65;
+    color: #DCEEFF;
+  }
+
+  .prompt-pre {
+    margin: 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: #09090C;
+    border: 1px solid var(--border);
+    font-family: "SF Mono", ui-monospace, Menlo, "PingFang SC", monospace;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: #E4E4E7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+
+  .tips-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--sub);
+  }
+
+  .modal-foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .modal-foot a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    .grid, .cmd-grid { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .agent-section { padding: 24px 20px; }
+    .modal { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="https://github.com/liangfeiiiii/feis-happywan-prompt" target="_blank">
+      <span class="brand-dot"></span>
+      <span>feis-happywan-prompt</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#gallery">实战画廊</a>
+      <a href="#agent">一键安装</a>
+      <a href="https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space" target="_blank">官方指南 ↗</a>
+      <a class="nav-pill" href="https://github.com/liangfeiiiii/feis-happywan-prompt" target="_blank">GitHub 仓库</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">HAPPYWAN 45S AGENT SKILL · 互动示例展厅</div>
+    <h1>把一句大白话，写成 45 秒电影级分镜提示词</h1>
+    <p class="hero-sub">
+      基于 HappyWan 官方模型使用指南深度提炼。覆盖 45 秒短剧直出、70 素材全能参考、8:1 电商长图理解、精准时序视频编辑与多方言三轨声音。点开下方任意案例，直接看“白话输入 → 成片提示词”并一键复制。
+    </p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">2–45<span>秒</span></div>
+        <div class="metric-lbl">单次直出连续分镜</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">70<span>个</span></div>
+        <div class="metric-lbl">全模态参考素材上限</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">0.1<span>秒</span></div>
+        <div class="metric-lbl">时序编辑精度控画</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">8<span>套</span></div>
+        <div class="metric-lbl">全场景实战范例模板</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="all">全部场景 (8)</button>
+      <button class="filter-btn" data-cat="drama">短剧与文戏</button>
+      <button class="filter-btn" data-cat="action">武戏与运镜</button>
+      <button class="filter-btn" data-cat="audio">方言与声音</button>
+      <button class="filter-btn" data-cat="omni">全能参考</button>
+      <button class="filter-btn" data-cat="edit">视频编辑与续写</button>
+      <button class="filter-btn" data-cat="style">非写实动画</button>
+    </div>
+    <div class="grid" id="galleryGrid"></div>
+  </section>
+
+  <section class="agent-section" id="agent">
+    <div class="sec-head">
+      <div>
+        <h2>30 秒交给 AI Agent（推荐）</h2>
+        <p>支持 Antigravity、Claude Code、Cursor、Codex 等任意 Agent，装完直接丢大白话就能出词。</p>
+      </div>
+    </div>
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-label">第一步 · 一键安装技能（CLI 或直接发给 AI）</span>
+          <button class="copy-btn" data-copy='npx --yes skills@latest add "https://github.com/liangfeiiiii/feis-happywan-prompt" --yes'>复制命令</button>
+        </div>
+        <pre class="cmd-text">npx --yes skills@latest add "https://github.com/liangfeiiiii/feis-happywan-prompt" --yes</pre>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-label">派活口令 1 · 45 秒短剧分镜直出</span>
+          <button class="copy-btn" data-copy="用 feis-happywan-prompt 写一段 45 秒雪夜宫斗戏，参考这张女主四宫格定妆照，前 3 秒要有钩子，对白用过肩正反打，景别丰富一点。">复制口令</button>
+        </div>
+        <pre class="cmd-text">用 feis-happywan-prompt 写一段 45 秒雪夜宫斗戏，参考这张女主四宫格定妆照，前 3 秒要有钩子，对白用过肩正反打，景别丰富一点。</pre>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-label">派活口令 2 · 8:1 电商详情长图转广告</span>
+          <button class="copy-btn" data-copy="用 feis-happywan-prompt 把这张 8:1 商品详情长图转成 30 秒高级感实拍带货视频提示词，还原机身卖点但去掉原图排版文字。">复制口令</button>
+        </div>
+        <pre class="cmd-text">用 feis-happywan-prompt 把这张 8:1 商品详情长图转成 30 秒高级感实拍带货视频提示词，还原机身卖点但去掉原图排版文字。</pre>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-label">派活口令 3 · 实拍视频精准时序加特效</span>
+          <button class="copy-btn" data-copy="用 feis-happywan-prompt 写一段精准时序视频编辑提示词，保留原雨夜窗景，第 6 到 14 秒在窗外加一条巨型机械臂滑过玻璃，带出正确参数。">复制口令</button>
+        </div>
+        <pre class="cmd-text">用 feis-happywan-prompt 写一段精准时序视频编辑提示词，保留原雨夜窗景，第 6 到 14 秒在窗外加一条巨型机械臂滑过玻璃，带出正确参数。</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>MIT License · Copyright © 2026 FS Design · 基于 <a href="https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space" target="_blank">HappyWan 官方模型使用指南</a> 提炼</div>
+    <div><a href="https://github.com/liangfeiiiii/feis-happywan-prompt" target="_blank">github.com/liangfeiiiii/feis-happywan-prompt ↗</a></div>
+  </footer>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <div class="chip-row" id="mChips"></div>
+        <h3 id="mTitle"></h3>
+      </div>
+      <button class="close-btn" id="closeModal" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-block">
+      <div class="block-head"><span class="block-title">用户只要这样说</span></div>
+      <div class="user-say" id="mUserSay"></div>
+    </div>
+
+    <div class="modal-block">
+      <div class="block-head">
+        <span class="block-title">完整中文提示词（可直接粘贴进 HappyWan）</span>
+        <button class="copy-btn" id="mCopyPrompt">一键复制提示词</button>
+      </div>
+      <pre class="prompt-pre" id="mPrompt"></pre>
+    </div>
+
+    <div class="modal-block">
+      <div class="block-head"><span class="block-title">为什么这样写不翻车</span></div>
+      <ul class="tips-list" id="mTips"></ul>
+    </div>
+
+    <div class="modal-foot">
+      <span id="mParams" style="color:var(--sub)"></span>
+      <a id="mFileLink" href="#" target="_blank">在 GitHub 查看完整文档 ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const CASES = [
+  {
+    id: "01",
+    cat: "drama",
+    title: "01 · 45 秒雪夜宫斗短剧《雪夜安神汤》",
+    img: "assets/card-01.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/01-palace-drama-45s.md",
+    chips: [{ text: "45s · 1080P", hi: true }, { text: "已实测通过", gold: true }, { text: "过肩正反打" }],
+    params: "推荐参数：时长 45 秒 ｜ 1080P ｜ 16:9 或 9:16 ｜ 开启音频",
+    desc: "单张四宫格定妆照直出 45 秒完整宫斗对峙戏：前 3 秒手部截茶钩子、180° 轴线正反打、桌下攥帕特写与推茶反杀。",
+    timeline: ["0-4.5s 截茶钩子", "4.5-19.5s 过肩正反打", "19.5-25.5s 攥帕特写", "25.5-45s 推茶留白"],
+    userSay: "用 HappyWan 写一段 45 秒雪夜宫斗戏，参考这张女主四宫格定妆照，前 3 秒要有钩子，对白用过肩正反打，景别丰富一点，千万别保留原图的灰底和四宫格框。",
+    prompt: `【概要】
+45秒古装宫斗电影感实拍片段《雪夜安神汤》。深冬大雪夜的宫殿暖阁内，身着深墨蓝金纹毛领宫装的沈贵妃，当场识破林昭仪送来的毒茶，不动声色反将一军，逼对方当面喝下。
+
+【参考素材绑定】
+参考@图1的人物外貌、中分低盘发、右侧金色枝桠步摇、金色珍珠垂坠耳饰以及深墨蓝织金花卉大袖宫装与深墨蓝蓬松毛领大氅，作为女主“沈贵妃”的唯一形象；仅提取人物与服饰，严禁保留@图1的四宫格拼图排版和灰色棚拍背景。
+
+【整体设定】
+- 场景与空间参照系：左侧雕花木格窗飘雪透冷光，正中紫檀木茶案置白瓷盖碗茶与红烛，右后方立铜炭盆。沈贵妃坐茶案右侧面朝左，林昭仪坐茶案左侧面朝右，严格遵守180度轴线。
+- 全局声音基调：底层铺窗外风雪与炭火微响；前段无配乐，第25秒起加入低沉大提琴长音与稀疏古筝单音。
+
+【分镜设计】
+00:00.0–00:04.5（俯拍微距特写切手部拦截）：林昭仪推茶瞬间，沈贵妃右手骤然按住杯盖，茶水溅落紫檀案面，拉焦至冷峻侧脸。
+声音：{瓷杯轻磕木案声}。沈贵妃说：「这盏安神汤，妹妹熬了三个时辰，怎么自己倒先手抖了？」
+
+00:04.5–00:19.5（双机位过肩正反打）：沈贵妃肩后拍林昭仪强装镇定，再反打林昭仪肩后拍沈贵妃拨沫轻嗅、嘴角冷笑。
+声音：沈贵妃说：「<轻笑>太后赏的是天山雪莲，可妹妹这盏里，怎么飘着一股冷宫后院……夹竹桃的苦味儿？」
+
+00:19.5–00:25.5（极近特写抓拍）：林昭仪瞳孔微缩、桌下鲜红蔻丹死死攥紧白帕，声音发紧辩解。
+00:25.5–00:36.0（低角度微仰跟拍）：沈贵妃缓缓起身压迫，指尖轻推托盘将热茶滑回对方眼前：「本宫可没说这茶有毒。只是妹妹既有这份心，这盏汤，今日便赏你——趁热喝了吧。」
+00:36.0–00:45.0（特写切全景留白）：林昭仪额角渗冷汗僵坐不动，沈贵妃转身走向右后方炭盆背对镜头烤火。声音：{古筝单音}，{风雪声渐强}，无台词。`,
+    tips: [
+      "先立固定参照物（左窗、中案、右后炭盆），切过肩正反打绝不跳轴。",
+      "明写“严禁保留四宫格拼图排版和灰色棚拍背景”，彻底排掉多宫格底图穿帮。",
+      "文戏台词严格压在 4–6 字/秒，结尾留 9 秒纯音效压迫收尾。"
+    ]
+  },
+  {
+    id: "02",
+    cat: "action",
+    title: "02 · 30 秒芦苇湖岸冷兵器 1v1 武戏",
+    img: "assets/card-02.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/02-wuxia-duel-30s.md",
+    chips: [{ text: "30s · 1080P", hi: true }, { text: "纯写实零特效" }, { text: "7 镜受力反馈" }],
+    params: "推荐参数：时长 30 秒 ｜ 1080P ｜ 16:9 ｜ 开启音频",
+    desc: "落日浅水芦苇滩冷兵器硬核对决：用物理激发词驱动人物、兵器与浅水三层受力反馈，搭配荷兰角与高速横跟。",
+    timeline: ["0-2.5s 低仰起势", "2.5-13s 横跟对劈", "13-15.5s 贴脸死锁", "15.5-30s 挑剑收势"],
+    userSay: "用 HappyWan 写一段 30 秒冷兵器 1v1 武打戏，参考白衣刀客、褐衣剑客和落日芦苇滩三张图，纯写实不要发光特效，打斗要有真实受力反馈和快慢节奏变化。",
+    prompt: `【概要】
+30秒纯写实冷兵器古装武侠对决。落日余晖下的浅水芦苇湖岸，白衣刀客与褐衣侠女展开高强度近身攻防，七个镜头层层推进，全片零玄幻光效。
+
+【参考素材绑定】
+参考@图1白衣刀客与三尺直刀、@图2褐衣侠女与三尺长剑、@图3落日浅水芦苇湖岸；严禁青白刀光特效、电脑合成火星与飞天威亚。
+
+【分镜设计】
+S1 00:00.0–00:02.5（低仰过肩起势）：白衣刀客脚下猛蹬，浅水炸开一圈水花，身形暴冲而出。
+S2 00:02.5–00:07.5（平视高速横跟）：近身拆手数招，直刀沉重斜劈、长剑硬格弹开，鞋底急趟拉出连串水帘。
+S3 00:07.5–00:13.0（大倾角荷兰角仰拍）：长剑凌厉上挑，刀客急刹后仰跃起反劈，水雾与断折芦苇穗四散飞溅完成换位。
+S4 00:13.0–00:15.5（贴脸极近特写）：刀刃与剑身贴脸死锁半秒微颤，虎口震得青筋绷起，水珠顺钢刃滑落。
+S5 00:15.5–00:21.5（低机位绕拍）：角力崩开，刀客潜身钻内圈挑飞长剑插进泥水，反手扣腕压跪，刀锋骤停肩侧三寸。
+S6–S7 00:21.5–00:30.0（极低大远景切逆光特写）：白衣刀客垂刀甩水没入芦苇丛，侠女无血迹逆光眼神特写收束。`,
+    tips: [
+      "一般过招概括写（近身拆手数招），核心 1–2 个攻防点详写（贴脸死锁、挑剑压跪）。",
+      "写齐人物、道具、环境三层受力反馈，打斗才不会轻飘飘像慢动作挥空气。",
+      "长短镜严格交替，打出“快 → 顿 → 爆 → 缓”的动作片剪辑律动。"
+    ]
+  },
+  {
+    id: "03",
+    cat: "audio",
+    title: "03 · 45 秒粤语茶餐厅分手喜剧《照舊》",
+    img: "assets/card-03.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/03-cantonese-cafe-45s.md",
+    chips: [{ text: "45s · 1080P", hi: true }, { text: "地道粤语字", gold: true }, { text: "零配乐自然口型" }],
+    params: "推荐参数：时长 45 秒 ｜ 1080P ｜ 16:9 ｜ 开启音频",
+    desc: "刚分手的香港情侣回茶餐厅还钥匙，被熟客阿姐一句话戳破尴尬。演示粤语直写规范与零配乐生活流声音控制。",
+    timeline: ["0-10s 还钥匙遇阿姐", "10-18.5s 阿姐冷幽默", "18.5-38.5s 西多士拉扯", "38.5-45s 推奶茶收尾"],
+    userSay: "帮我用 HappyWan 写一段 45 秒粤语真人短片，一对刚分手的情侣早上回常去的香港茶餐厅还钥匙，老板娘过来搭话闹出尴尬又好笑的冷幽默，要地道粤语口型同步，不要配乐。",
+    prompt: `【概要】
+45秒写实生活流粤语真人短片《照舊》。清晨怀旧香港茶餐厅卡座内，刚分手的年轻情侣阿晴与阿朗归还钥匙，熟客茶餐厅阿姐如常落单，三人碰撞出港式冷幽默。
+
+【整体设定】
+- 空间参照：靠窗墨绿卡座，云石窄桌居中，阿晴坐左朝右、阿朗坐右朝左，阿姐站过道旁。
+- 方言与声音约束：全部台词使用地道自然香港粤语发音，切忌普通话语调念粤语，口型严格同步；全片零配乐，仅铺碗碟轻碰与早间电台底噪。
+
+【分镜设计】
+00:00.0–00:10.0（双人侧面中景）：阿朗推过旧钥匙，阿姐端着冻柠茶走近：「早晨，兩位照舊呀？」阿晴抬头平淡直答：「我哋分咗手㗎喇。」
+00:10.0–00:18.5（过肩近景）：阿姐笔都没停、波澜不惊回道：「哦。咁我問你哋飲乜啫。」
+00:18.5–00:29.5（正反打近景）：阿晴清嗓问：「仲有冇西多呀？」阿姐：「得返一份。邊個要？」阿朗下意识脱口：「俾佢啦……佢朝早唔食甜嘢會發脾氣。」
+00:29.5–00:45.0（特写切缓慢拉远）：阿晴指尖停顿一秒，嘴硬补了一句：「切開兩半吖唔該。唔好落咁多煉奶。」镜头拉远，阿朗默默把热奶茶往她手边推近两厘米。`,
+    tips: [
+      "粤语、闽南语、上海话直接用对应方言字书写台词，发音和口型准确度远高于普通话转写。",
+      "去掉煽情 BGM，只留茶餐厅碗碟声与环境底噪，港片生活质感立刻出来。"
+    ]
+  },
+  {
+    id: "04",
+    cat: "omni",
+    title: "04 · 8:1 电商详情长图转 30 秒带货广告",
+    img: "assets/card-04.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/04-ecommerce-long-image-30s.md",
+    chips: [{ text: "30s · 1080P", hi: true }, { text: "8:1 长图理解" }, { text: "9:16 竖屏带货" }],
+    params: "推荐参数：时长 30 秒 ｜ 1080P ｜ 9:16 或 16:9 ｜ 开启音频",
+    desc: "直接丢入一张 8:1 咖啡豆浆一体机详情长图，自动还原机身外观、面板按键与双饮卖点，零促销贴纸残留。",
+    timeline: ["0-7s 外观微距慢推", "7-16s 咖啡萃取实操", "16-24s 免滤豆浆倾注", "24-30s 桌面全景定格"],
+    userSay: "我有一张 8:1 的咖啡豆浆一体机商品详情长图，帮我写成 HappyWan 30 秒高级感实拍带货视频提示词，要还原机身细节和卖点，但千万别把原图里的促销文字和排版带进去。",
+    prompt: `【概要】
+30秒极简居家美学电商实拍广告。基于@图1商品详情长图中的咖啡豆浆一体机，完整还原机身外观、配色材质与双饮核心卖点。
+
+【参考素材绑定】
+深度理解@图1商品详情长图中的咖啡豆浆一体机外观结构、哑光奶油白与拉丝不锈钢材质及功能卖点，严格保持产品形态与颜色一致；严禁展示@图1原有的图文排版、促销角标与价格文字。
+
+【分镜设计】
+00:00.0–00:07.0（微距滑轨慢推）：晨光掠过机身拉丝边缘与面板。VO说：「以前清晨总在纠结，今天到底喝一杯热豆浆，还是来一口现磨美式。」
+00:07.0–00:16.0（中近景双手实操）：轻按咖啡键，焦糖色浓缩油脂顺滑注入玻璃杯。声音：{按键清脆声}，{咖啡萃取声}。VO说：「现在台面上只留这一台。轻按一下，现磨油脂稳稳落杯。」
+00:16.0–00:24.0（平滑移镜）：乳白细腻热豆浆丝滑倒入陶瓷杯。VO说：「换个按键，免滤细磨热豆浆同样顺滑，厨房少占一半地方。」
+00:24.0–00:30.0（拉远中全景）：原木台面居中定格，木吉他尾音渐弱收束，无字幕无水印。`,
+    tips: [
+      "HappyWan 原生支持最高 8:1 长宽比、单边 8000px 长图，同样适用于安装说明书和知识科普海报。",
+      "必须显式排除“促销角标、价格文字、图文排版”，否则模型会把详情页海报贴在画面里。"
+    ]
+  },
+  {
+    id: "05",
+    cat: "omni",
+    title: "05 · 全能参考多图局部拼合 & 材质字体迁移",
+    img: "assets/card-05.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/05-omni-ref-mashup.md",
+    chips: [{ text: "15s · 1080P", hi: true }, { text: "多图局部截取" }, { text: "材质/字体复刻" }],
+    params: "推荐参数：时长 15 秒 ｜ 1080P ｜ 16:9 ｜ 开启音频",
+    desc: "精准抓取 3 张图里的局部元素（左 2 老人的脸 + 图 3 外套 + 图 1 话筒 + 右 1 手表）拼进同一场录音棚戏，附材质与艺术字体复刻公式。",
+    timeline: ["0-5s 建立人物与穿搭", "5-11s 近景试音对白", "11-15s 手表细节收尾"],
+    userSay: "我手上有 3 张参考图，想把图 2 里左数第二个穿衬衫的老人，换上图 3 里的外套，拿着图 1 桌上的复古话筒，再戴上图 2 右边那个男人的手表，帮我写成 HappyWan 全能参考提示词。",
+    prompt: `【概要】
+15秒写实电影感全能参考短片。精准提取三张参考图中的指定人物、服饰、道具与配饰局部元素，在昏暗复古录音棚内自然拼合成一段连贯表演。
+
+【参考素材绑定】
+- 人物主体：仅提取@图2中左数第2位穿衬衫老人的面部外貌与银白发际线，不保留@图2其余人物与背景。
+- 服装迁移：穿上@图3中人物身上的深棕粗花呢外套，保留粗纺纹理，不提取@图3人物的脸。
+- 手持道具：右手握@图1桌面上的银色复古金属动圈话筒，不带入@图1桌面杂物。
+- 手部配饰：左手腕佩戴@图2中右数第1位穿背心男性的皮带机械手表。
+
+【分镜设计】
+00:00.0–00:05.0（中近景慢推）：老人身穿深棕粗花呢外套站在话筒前，左手微调话筒角度，腕间自然露出机械手表。
+00:05.0–00:11.0（近景特写）：老人嘴角带笑低声试音：「喂，听得清吗？这首歌，咱们一遍过。」
+00:11.0–00:15.0（手部细节切回侧脸）：下摇带过话筒与手表，背景红色录制指示灯轻轻亮起，{磁带启动咔哒声}收尾。`,
+    tips: [
+      "“要什么”和“不要什么”必须成对写清，彻底杜绝串脸和带入原图背景。",
+      "多人图用“左数第 2 位穿衬衫老人”这类精准定位词，命中率远高于模糊指代。"
+    ]
+  },
+  {
+    id: "06",
+    cat: "edit",
+    title: "06 · 精准时序视频编辑：雨夜机械臂 & 3 段调色",
+    img: "assets/card-06.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/06-video-edit-tentacle.md",
+    chips: [{ text: "时长 -1（必设）", gold: true }, { text: "adaptive（必设）", hi: true }, { text: "0.1s 控画" }],
+    params: "推荐参数：时长 -1（必设） ｜ 1080P ｜ adaptive（必设） ｜ 开启音频",
+    desc: "保留原雨夜窗景与室内前景，仅在 06–14 秒于窗外滑过带雨滴折射和窗框物理遮挡的巨型机械臂；附 3 段式黑白/彩色选择性调色模板。",
+    timeline: ["0-6s 原片100%不变", "6-14s 窗外机械臂滑过", "14-20s 隐入雨雾恢复"],
+    userSay: "我拍了一段 20 秒的雨夜窗外街景视频，帮我写一段 HappyWan 视频编辑提示词：前 6 秒完全不动，第 6 到 14 秒在窗外雨幕里滑过一条巨型机械臂，还要有玻璃雨滴折射和室内窗框遮挡。",
+    prompt: `【概要】
+对@视频1进行20秒精准时序局部特效编辑。完整保留@视频1原有的室内窗框、雨夜街景、原始镜头运动与环境光线，仅在00:06.0–00:14.0期间于窗外玻璃与建筑之间加入巨型金属机械臂探过的科幻奇观。
+
+【精准时序编辑】
+- 00:00.0–00:06.0：保持@视频1原画面100%不变，窗外仅有正常雨夜街景与车灯。
+- 00:06.0–00:14.0：窗外右侧深蓝雨幕中缓缓探出一条带磨损接缝与冷白呼吸灯的深灰金属巨型机械臂，紧贴玻璃外侧向左滑过；透过玻璃雨滴产生真实折射，室内窗框立柱严格遮挡其后方部分，不穿模、不悬空。
+- 00:14.0–00:20.0：机械臂向左上方收回隐入雨雾，玻璃外侧留下细微震动与滑落水痕，画面恢复平静。
+声音：保留@视频1原有雨声，00:06.0起叠加{低沉金属摩擦与远距离机械轰鸣声}，00:15.0渐弱消失。`,
+    tips: [
+      "视频编辑硬红线：时长必须设为 -1，宽高比必须设为 adaptive，否则会被裁切或跑偏。",
+      "写清“窗框立柱严格遮挡其后方、不穿透玻璃”，特效才能牢牢嵌在真实空间里。"
+    ]
+  },
+  {
+    id: "07",
+    cat: "style",
+    title: "07 · 45 秒羊毛毡定格动画《天文台小绵羊》",
+    img: "assets/card-07.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/07-wool-felt-stopmotion-45s.md",
+    chips: [{ text: "45s · 1080P", hi: true }, { text: "羊毛毡定格" }, { text: "12fps 抽帧感" }],
+    params: "推荐参数：时长 45 秒 ｜ 1080P ｜ 16:9 或 9:16 ｜ 开启音频",
+    desc: "戴姜黄围巾的羊毛毡小绵羊等月亮无聊，把圆饼干举成自己的小月亮。演示非写实风格词置首与手工物理质感写法。",
+    timeline: ["0-11s 擦镜等月亮", "11-22s 翻出圆饼干", "22-34s 举饼干造月亮", "34-45s 咬成月牙收尾"],
+    userSay: "用 HappyWan 写一个 45 秒的羊毛毡手工定格动画短片：一只戴围巾的小绵羊在山顶天文台等月亮，等太久无聊就把圆饼干举起来当月亮，要有真实毛毡纤维感、轻微抽帧顿挫感和可爱配音。",
+    prompt: `【概要】
+45秒手工羊毛毡定格动画短片《我的小月亮》。山顶木质天文台里，戴姜黄色针织围巾的羊毛毡小绵羊等月亮无聊，掏出金黄圆饼干举在窗前当成自己的小月亮。
+
+【整体设定】
+- 风格与材质置首：纯手工羊毛毡定格动画、微缩模型实拍，自带12fps手工抽帧卡顿感；清晰可见羊毛毡纤维毛刺、围巾针脚与黄铜望远镜磨痕。严禁混入3D塑料CG光泽。
+- 声音：成年女性偏低圆润声线；第22秒起加入清澈八音盒单音。
+
+【分镜设计】
+00:00.0–00:11.0（微缩中景固定机位）：小绵羊擦完黄铜望远镜坐回木凳晃小腿：「望远镜擦好了，凳子也搬好了……月亮，你倒是出来呀。」
+00:11.0–00:22.0（微距特写）：翻出金黄圆饼干嗅了嗅，黑珠子眼睛一亮：「<叹气>再不出来，我可要自己造一个了。」
+00:22.0–00:34.0（肩后构图）：高高举起圆饼干对准深靛蓝夜空，逆光泛起满月金边：「<轻笑>嗯，这个大小刚刚好。还是黄油味的。」
+00:34.0–00:45.0（咬下一口切拉远）：咔嚓咬成一弯月牙，窗外棉花云散开，真正银白弯月露了出来。`,
+    tips: [
+      "防“动画拍成真人实拍”：风格词置首 + 写清手工物理材质与抽帧感 + 改用稳定微缩机位。",
+      "内置 12 组非写实风格词表，可一键切换国风手绘、赛璐璐、折纸、水彩绘本等画风。"
+    ]
+  },
+  {
+    id: "08",
+    cat: "edit",
+    title: "08 · 帧参考、双向延长、多段串联与剧情重塑",
+    img: "assets/card-08.png",
+    file: "https://github.com/liangfeiiiii/feis-happywan-prompt/blob/main/examples/08-multi-clip-restyle.md",
+    chips: [{ text: "adaptive 必设", hi: true }, { text: "多段废片串联" }, { text: "剧情重塑模板" }],
+    params: "推荐参数：时长 2–45 秒或 -1 ｜ 1080P ｜ adaptive ｜ 开启音频",
+    desc: "汇总 4 组最高频进阶公式：宫格分镜像素锁定、视频双向延长、5 段素材按参考视频节奏一键串联、以及剧情重塑改结局。",
+    timeline: ["宫格像素锁定", "双向无缝延长", "5段节奏复刻", "剧情重塑改结局"],
+    userSay: "我手上有一堆零散的实拍短视频片段，想按一条热门爆款的节奏和 BGM 串联起来，顺便教我怎么用 HappyWan 改写已有视频的后半段剧情。",
+    prompt: `# 1. 多段废片串联 + 复刻爆款节奏与 BGM
+按照顺序，将@视频1、@视频2、@视频3、@视频4、@视频5五段实拍素材自然串联成一支完整成片，自动补齐相邻片段之间的转场动作与光线衔接；全片的切镜卡点节奏、快慢律动与背景音乐严格参考@视频6，不沿用@视频6原有的画面人物与字幕。
+
+# 2. 视频双向延长（宽高比必设 adaptive）
+基于@视频1进行双向延长，向前延长5秒补全人物推门走进雨巷前的蓄势镜头，向后延长8秒补全人物撑伞转身没入街角灯火的收尾画面；严格保持@视频1原有的主角外貌、深蓝风衣与胶片冷色调。
+
+# 3. 剧情重塑（保留原人物场景，改写后半段）
+（剧情重塑）修改@视频1的剧情：保留@视频1原有的咖啡馆环境、两位主角外貌穿搭与前5秒对话开场；从第6秒起改写剧情走向——男生没有起身离开，而是从风衣内袋掏出一张折好的旧车票轻轻推到女生面前，女生愣住半秒后眼眶微红、忍不住笑出声来。`,
+    tips: [
+      "改写原片故事线时，开头必须加“（剧情重塑）修改@视频1的剧情”前缀。",
+      "复刻参考音频的 BGM 时，视频目标时长必须等于该音频时长。"
+    ]
+  }
+];
+
+const grid = document.getElementById("galleryGrid");
+const filterBar = document.getElementById("filterBar");
+const modalMask = document.getElementById("modalMask");
+let currentPromptText = "";
+
+function renderCards(cat = "all") {
+  const list = cat === "all" ? CASES : CASES.filter(c => c.cat === cat);
+  grid.innerHTML = list.map(c => `
+    <article class="card" data-id="${c.id}">
+      <div class="card-media">
+        <img src="${c.img}" alt="${c.title}" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="chip-row">
+          ${c.chips.map(ch => `<span class="chip ${ch.hi ? "hi" : ""} ${ch.gold ? "gold" : ""}">${ch.text}</span>`).join("")}
+        </div>
+        <h3 class="card-title">${c.title}</h3>
+        <p class="card-desc">${c.desc}</p>
+        <div class="timeline-bar">
+          ${c.timeline.map(t => `<div class="tl-seg">${t}</div>`).join("")}
+        </div>
+        <div class="card-foot">
+          <span>概念分镜卡 · 点击看全文</span>
+          <span class="card-cta">查看完整提示词 ↗</span>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => openModal(el.dataset.id));
+  });
+}
+
+function openModal(id) {
+  const c = CASES.find(item => item.id === id);
+  if (!c) return;
+  currentPromptText = c.prompt;
+  document.getElementById("mChips").innerHTML = c.chips.map(ch =>
+    `<span class="chip ${ch.hi ? "hi" : ""} ${ch.gold ? "gold" : ""}">${ch.text}</span>`
+  ).join("");
+  document.getElementById("mTitle").textContent = c.title;
+  document.getElementById("mUserSay").textContent = c.userSay;
+  document.getElementById("mPrompt").textContent = c.prompt;
+  document.getElementById("mTips").innerHTML = c.tips.map(t => `<li>${t}</li>`).join("");
+  document.getElementById("mParams").textContent = c.params;
+  document.getElementById("mFileLink").href = c.file;
+  const copyBtn = document.getElementById("mCopyPrompt");
+  copyBtn.textContent = "一键复制提示词";
+  copyBtn.classList.remove("copied");
+  modalMask.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modalMask.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modalMask.addEventListener("click", e => { if (e.target === modalMask) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCards(btn.dataset.cat);
+  });
+});
+
+async function copyText(text, btn, doneLabel = "已复制") {
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = doneLabel;
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("copied");
+    }, 1800);
+  } catch (e) {
+    btn.textContent = "请手动复制";
+  }
+}
+
+document.getElementById("mCopyPrompt").addEventListener("click", function() {
+  copyText(currentPromptText, this, "已复制提示词");
+});
+
+document.querySelectorAll(".copy-btn[data-copy]").forEach(btn => {
+  btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+});
+
+renderCards("all");
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ description: 非叔 HappyWan 45 秒长视频与全能参考提示词专家技能
 
 将用户的白话创意、定妆照/参考素材、商品详情长图或视频编辑指令，转化为可直接放进 **HappyWan** 跑出高一致、不崩脸、不跳轴成片的专业中文提示词。
 
-需要细查运镜词表、武戏激发词、非写实风格词、方言与三轨音效语法或排错指南时，读取 `references/camera-and-audio-vocab.md`；需要查看完整实战模板时，读取 `references/examples.md`。
+需要细查运镜词表、武戏激发词、非写实风格词、方言与三轨音效语法或排错指南时，读取 `references/camera-and-audio-vocab.md`；需要查看完整 8 大场景实战模板时，读取 `references/examples.md` 或 `examples/` 目录下的独立范例文件。本技能规范完整研读并提炼自 [HappyWan 官方模型使用指南](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space)。
 
 ---
 
