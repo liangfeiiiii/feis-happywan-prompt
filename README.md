@@ -6,7 +6,7 @@
 
 [![在线画廊](https://img.shields.io/badge/在线画廊-Live%20Demo-2997FF)](https://liangfeiiiii.github.io/feis-happywan-prompt/)
 [![Agent Skill](https://img.shields.io/badge/AI-Agent%20Skill-1D1D1F)](SKILL.md)
-[![45s Video](https://img.shields.io/badge/单次直出-2--45秒分镜-D4A853)](#真实首帧画廊)
+[![45s Video](https://img.shields.io/badge/单次直出-2--45秒分镜-D4A853)](#案例画廊)
 [![Omni Ref](https://img.shields.io/badge/全能参考-最多70素材-30D158)](#八大高频场景路由)
 [![License](https://img.shields.io/badge/License-MIT-FF8C00)](LICENSE)
 
@@ -16,23 +16,23 @@
 
 本技能完整研读 [HappyWan 官方模型使用指南](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space) 并结合实测沉淀。你只要像聊天一样丢过来一句创意或几张素材，AI Agent 会自动匹配任务模式、设计前 3 秒钩子与多景别正反打、控制中文台词密度，直接交付可一键复制进 HappyWan 的完整中文提示词与推荐参数。
 
-[真实首帧画廊](#真实首帧画廊) · [八大高频场景路由](#八大高频场景路由) · [五大防翻车铁律](#五大防翻车铁律) · [交给 AI Agent（推荐）](#交给-ai-agent推荐) · [官方参考来源](#官方参考来源) · [项目结构](#项目结构) · [许可证](#许可证)
+[案例画廊](#案例画廊) · [八大高频场景路由](#八大高频场景路由) · [五大防翻车铁律](#五大防翻车铁律) · [交给 AI Agent（推荐）](#交给-ai-agent推荐) · [官方参考来源](#官方参考来源) · [项目结构](#项目结构) · [许可证](#许可证)
 
 </div>
 
 ---
 
-## 真实首帧画廊
+## 案例画廊
 
 <p align="center">
   <a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">
-    <img src="assets/gallery-hero.png" alt="非叔 HappyWan 提示词 · 16 组真实视频首帧斜向瀑布流画廊" width="100%" />
+    <img src="assets/gallery-hero.png" alt="非叔 HappyWan 提示词 · 案例画廊预览" width="100%" />
   </a>
   <br />
-  <sub><a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">点击上方瀑布流画廊，进入在线交互展厅按分类筛选 16 组真实视频首帧并一键复制提示词 ↗</a></sub>
+  <sub><a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">点击上方画廊预览图，进入在线展厅浏览全部 16 组案例并一键复制提示词 ↗</a></sub>
 </p>
 
-以下 8 套核心实战范例均配 **HappyWan 官方演示视频真实首帧封面**，点击任意画面即可直达完整可复制提示词（含“用户大白话输入 → 推荐参数 → 完整中文提示词 → 防翻车拆解”）：
+以下 8 套核心实战范例覆盖 HappyWan 高频创作场景，点击任意封面直达完整提示词与参数拆解：
 
 <table>
   <tr>
@@ -133,7 +133,7 @@
   </tr>
 </table>
 
-### 更多风格、运镜与特效实拍首帧墙
+### 更多风格、运镜与特效案例
 
 除了上面 8 篇长范例，本技能还完整内置了 12 种特殊运镜、12 组非写实风格、0.01s 时序演化与材质迁移词表（完整触发词见 [references/camera-and-audio-vocab.md](references/camera-and-audio-vocab.md)）：
 
@@ -272,8 +272,8 @@ git clone https://github.com/liangfeiiiii/feis-happywan-prompt.git
 ```text
 feis-happywan-prompt/
 ├── SKILL.md                                # AI Agent 核心技能指令、顶层公式与交付前自检
-├── README.md                               # 项目说明、16 组真实首帧画廊、场景路由与安装指南
-├── index.html                              # GitHub Pages 在线斜向瀑布流画廊（分类筛选 + 一键复制）
+├── README.md                               # 项目说明、16 组案例画廊、场景路由与安装指南
+├── index.html                              # GitHub Pages 在线案例画廊（分类筛选 + 一键复制）
 ├── LICENSE                                 # MIT 开源协议
 ├── assets/
 │   ├── gallery-hero.png                    # 在线瀑布流展厅首屏大片

@@ -682,15 +682,15 @@
     </div>
     <h1>把一句大白话，写成 45 秒电影级分镜提示词</h1>
     <p class="hero-lead">
-      完整研读 HappyWan 官方使用指南。右边每一帧都是 HappyWan 真实成片首帧：覆盖 45 秒短剧直出、70 素材全能参考、8:1 电商长图、精准时序编辑、武戏受力反馈与 12 组非写实动画。
+      基于 HappyWan 官方模型使用指南整理。覆盖 45 秒短剧直出、70 素材全能参考、8:1 电商长图、精准时序视频编辑、武戏受力反馈与 12 组非写实风格。
     </p>
     <div class="stat-row">
       <div class="stat"><b>2–45s</b><span>单次直出分镜</span></div>
       <div class="stat"><b>70 个</b><span>全模态参考上限</span></div>
-      <div class="stat"><b>16 组</b><span>真实首帧画廊</span></div>
+      <div class="stat"><b>16 组</b><span>精选成片案例</span></div>
     </div>
     <div class="hero-actions">
-      <a class="btn-primary" href="#gallery">浏览真实首帧瀑布流 ↓</a>
+      <a class="btn-primary" href="#gallery">浏览案例画廊 ↓</a>
       <a class="btn-ghost" href="#agent">一键安装 Skill</a>
     </div>
     <div class="hero-foot">
@@ -706,8 +706,8 @@
 
 <div class="wrap" id="gallery">
   <div class="sec-head">
-    <h2>真实视频首帧瀑布流画廊</h2>
-    <p>全部封面均取自 HappyWan 官方演示视频真实首帧。点开任意画面，直接查看“大白话输入 → 结构化中文提示词”并一键复制。</p>
+    <h2>精选案例画廊</h2>
+    <p>点开任意画面，查看对应的口语化需求、推荐参数与结构化中文提示词，支持一键复制。</p>
   </div>
 
   <div class="filter-bar" id="filterBar">
@@ -789,7 +789,7 @@
       </div>
 
       <div class="modal-foot">
-        <span style="color:var(--muted)">真实视频首帧参考 · 技能自动控轴与参数自检</span>
+        <span style="color:var(--muted)">已内置 180° 轴线控制与参数自检</span>
         <a id="mFileLink" href="#" target="_blank">查看完整 Markdown 范例 ↗</a>
       </div>
     </div>
@@ -1087,13 +1087,13 @@ function renderMasonry(cat = "all") {
       <div class="m-media">
         <img src="${c.img}" alt="${c.title}" loading="lazy">
         <span class="badge-top ${c.gold ? "gold" : ""}">${c.tag}</span>
-        <span class="play-pill">▶ 首帧 · 看提示词</span>
+        <span class="play-pill">查看提示词</span>
       </div>
       <div class="m-body">
         <h3 class="m-title">${c.title}</h3>
         <p class="m-desc">${c.desc}</p>
         <div class="m-foot">
-          <span>${c.ratio} · 官方视频首帧</span>
+          <span>${c.ratio}</span>
           <span class="m-cta">复制提示词 ↗</span>
         </div>
       </div>
