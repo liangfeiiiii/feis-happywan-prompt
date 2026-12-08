@@ -6,7 +6,7 @@
 
 [![在线画廊](https://img.shields.io/badge/在线画廊-Live%20Demo-2997FF)](https://liangfeiiiii.github.io/feis-happywan-prompt/)
 [![Agent Skill](https://img.shields.io/badge/AI-Agent%20Skill-1D1D1F)](SKILL.md)
-[![45s Video](https://img.shields.io/badge/单次直出-2--45秒分镜-D4A853)](#实战画廊)
+[![45s Video](https://img.shields.io/badge/单次直出-2--45秒分镜-D4A853)](#真实首帧画廊)
 [![Omni Ref](https://img.shields.io/badge/全能参考-最多70素材-30D158)](#八大高频场景路由)
 [![License](https://img.shields.io/badge/License-MIT-FF8C00)](LICENSE)
 
@@ -16,29 +16,29 @@
 
 本技能完整研读 [HappyWan 官方模型使用指南](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space) 并结合实测沉淀。你只要像聊天一样丢过来一句创意或几张素材，AI Agent 会自动匹配任务模式、设计前 3 秒钩子与多景别正反打、控制中文台词密度，直接交付可一键复制进 HappyWan 的完整中文提示词与推荐参数。
 
-[实战画廊](#实战画廊) · [八大高频场景路由](#八大高频场景路由) · [五大防翻车铁律](#五大防翻车铁律) · [交给 AI Agent（推荐）](#交给-ai-agent推荐) · [官方参考来源](#官方参考来源) · [项目结构](#项目结构) · [许可证](#许可证)
+[真实首帧画廊](#真实首帧画廊) · [八大高频场景路由](#八大高频场景路由) · [五大防翻车铁律](#五大防翻车铁律) · [交给 AI Agent（推荐）](#交给-ai-agent推荐) · [官方参考来源](#官方参考来源) · [项目结构](#项目结构) · [许可证](#许可证)
 
 </div>
 
 ---
 
-## 实战画廊
+## 真实首帧画廊
 
 <p align="center">
   <a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">
-    <img src="assets/gallery-hero.png" alt="非叔 HappyWan 提示词在线交互画廊" width="100%" />
+    <img src="assets/gallery-hero.png" alt="非叔 HappyWan 提示词 · 16 组真实视频首帧斜向瀑布流画廊" width="100%" />
   </a>
   <br />
-  <sub><a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">点击上方展厅预览图，进入在线交互画廊按分类筛选并一键复制全部提示词 ↗</a></sub>
+  <sub><a href="https://liangfeiiiii.github.io/feis-happywan-prompt/" target="_blank">点击上方瀑布流画廊，进入在线交互展厅按分类筛选 16 组真实视频首帧并一键复制提示词 ↗</a></sub>
 </p>
 
-以下 8 套完整实战范例覆盖 HappyWan 全部核心能力。每张分镜卡展示了对应案例的时间轴节奏与关键参数，点击任意卡片即可直达完整可复制提示词（含“用户大白话输入 → AI 输出全文 → 防翻车拆解”）：
+以下 8 套核心实战范例均配 **HappyWan 官方演示视频真实首帧封面**，点击任意画面即可直达完整可复制提示词（含“用户大白话输入 → 推荐参数 → 完整中文提示词 → 防翻车拆解”）：
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="examples/01-palace-drama-45s.md">
-        <img src="assets/card-01.png" alt="01 45秒雪夜宫斗短剧直出" width="100%" />
+        <img src="assets/posters/01-palace-night.jpg" alt="01 45秒雪夜宫斗短剧直出" width="100%" />
       </a>
       <br />
       <strong>01 · 45 秒雪夜宫斗短剧《雪夜安神汤》</strong>
@@ -49,7 +49,7 @@
     </td>
     <td width="50%" align="center" valign="top">
       <a href="examples/02-wuxia-duel-30s.md">
-        <img src="assets/card-02.png" alt="02 30秒芦苇湖岸冷兵器1v1武戏" width="100%" />
+        <img src="assets/posters/02-wuxia-reed.jpg" alt="02 30秒芦苇湖岸冷兵器1v1武戏" width="100%" />
       </a>
       <br />
       <strong>02 · 30 秒芦苇湖岸冷兵器 1v1 武戏</strong>
@@ -62,7 +62,7 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="examples/03-cantonese-cafe-45s.md">
-        <img src="assets/card-03.png" alt="03 45秒粤语茶餐厅分手喜剧" width="100%" />
+        <img src="assets/posters/03-cantonese-cafe.jpg" alt="03 45秒粤语茶餐厅分手喜剧" width="100%" />
       </a>
       <br />
       <strong>03 · 45 秒粤语茶餐厅分手喜剧《照舊》</strong>
@@ -73,7 +73,7 @@
     </td>
     <td width="50%" align="center" valign="top">
       <a href="examples/04-ecommerce-long-image-30s.md">
-        <img src="assets/card-04.png" alt="04 8比1电商详情长图转带货广告" width="100%" />
+        <img src="assets/posters/04-ecommerce-coffee.jpg" alt="04 8比1电商详情长图转带货广告" width="100%" />
       </a>
       <br />
       <strong>04 · 8:1 电商详情长图转 30 秒带货广告</strong>
@@ -86,23 +86,23 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="examples/05-omni-ref-mashup.md">
-        <img src="assets/card-05.png" alt="05 全能参考多图局部拼合与材质字体迁移" width="100%" />
+        <img src="assets/posters/05-nebula-tech.jpg" alt="05 全能参考多图局部拼合与科技广告" width="100%" />
       </a>
       <br />
-      <strong>05 · 全能参考多图局部拼合 & 材质字体迁移</strong>
+      <strong>05 · 全能参考多图局部拼合 & 科技概念广告</strong>
       <br />
-      <sub>15s · 最多 70 素材 · 精准截取局部人脸/外套/话筒/手表/字体</sub>
+      <sub>15–45s · 最多 70 素材 · 精准截取局部人脸/外套/道具/Logo/字体</sub>
       <br />
       <a href="examples/05-omni-ref-mashup.md">查看完整多图拼装与复用公式 ↗</a>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="examples/06-video-edit-tentacle.md">
-        <img src="assets/card-06.png" alt="06 精准时序视频编辑与3段选择性调色" width="100%" />
+        <img src="assets/posters/06-octopus-vfx.jpg" alt="06 精准时序视频编辑与巨型特效遮挡" width="100%" />
       </a>
       <br />
-      <strong>06 · 精准时序视频编辑：雨夜机械臂 & 3 段调色</strong>
+      <strong>06 · 精准时序视频编辑：巨型特效 & 3 段调色</strong>
       <br />
-      <sub>时长 <code>-1</code> + <code>adaptive</code>（必设） · 0.1s 控画与窗框物理遮挡</sub>
+      <sub>时长 <code>-1</code> + <code>adaptive</code>（必设） · 0.1s 控画与真实物理遮挡</sub>
       <br />
       <a href="examples/06-video-edit-tentacle.md">查看完整时序编辑与调色模板 ↗</a>
     </td>
@@ -110,7 +110,7 @@
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="examples/07-wool-felt-stopmotion-45s.md">
-        <img src="assets/card-07.png" alt="07 45秒羊毛毡定格动画天文台小绵羊" width="100%" />
+        <img src="assets/posters/07-wool-sheep.jpg" alt="07 45秒羊毛毡定格动画天文台小绵羊" width="100%" />
       </a>
       <br />
       <strong>07 · 45 秒羊毛毡定格动画《天文台小绵羊》</strong>
@@ -121,14 +121,57 @@
     </td>
     <td width="50%" align="center" valign="top">
       <a href="examples/08-multi-clip-restyle.md">
-        <img src="assets/card-08.png" alt="08 帧参考视频延长多段串联与剧情重塑" width="100%" />
+        <img src="assets/posters/08-swan-dancers.jpg" alt="08 多角色全身替换多段串联与剧情重塑" width="100%" />
       </a>
       <br />
-      <strong>08 · 帧参考、双向延长、多段串联与剧情重塑</strong>
+      <strong>08 · 全身换角、双向延长、多段串联与剧情重塑</strong>
       <br />
-      <sub><code>adaptive</code> · 宫格像素锁定 · 5 段废片按爆款节奏一键串联</sub>
+      <sub><code>adaptive</code> · 逐帧动作贴合 · 5 段废片按爆款节奏一键串联</sub>
       <br />
       <a href="examples/08-multi-clip-restyle.md">查看 4 组续写与改剧情公式 ↗</a>
+    </td>
+  </tr>
+</table>
+
+### 更多风格、运镜与特效实拍首帧墙
+
+除了上面 8 篇长范例，本技能还完整内置了 12 种特殊运镜、12 组非写实风格、0.01s 时序演化与材质迁移词表（完整触发词见 [references/camera-and-audio-vocab.md](references/camera-and-audio-vocab.md)）：
+
+<table>
+  <tr>
+    <td width="25%" align="center">
+      <img src="assets/posters/09-origami-fox.jpg" alt="折纸狐狸与梵高星夜时序演化" width="100%" /><br />
+      <sub><b>折纸与星夜演化</b><br />0.01s 时序编辑</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/10-selective-color.jpg" alt="三段式黑白彩色选择性调色" width="100%" /><br />
+      <sub><b>三段选择性调色</b><br />黑白 / 全彩切换</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/11-hero-flame.jpg" alt="迈克尔贝英雄镜头" width="100%" /><br />
+      <sub><b>迈克尔贝英雄镜头</b><br />12 种特殊运镜</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/16-material-dress.jpg" alt="碎花布料材质纹理迁移" width="100%" /><br />
+      <sub><b>材质纹理迁移</b><br />跨品类布料复刻</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+      <img src="assets/posters/12-watercolor-bear.jpg" alt="水彩手绘童话绘本" width="100%" /><br />
+      <sub><b>水彩童话绘本</b><br />柔和手绘笔触</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/13-ink-warrior.jpg" alt="国风手绘粗犷墨迹勾线" width="100%" /><br />
+      <sub><b>国风粗犷墨迹</b><br />2D 逐格停顿感</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/14-anime-lantern.jpg" alt="经典日漫赛璐璐夜市灯会" width="100%" /><br />
+      <sub><b>经典日漫赛璐璐</b><br />硬边复古光影</sub>
+    </td>
+    <td width="25%" align="center">
+      <img src="assets/posters/15-felt-monkey.jpg" alt="抽帧羊毛毡复古电脑小猴" width="100%" /><br />
+      <sub><b>抽帧羊毛毡质感</b><br />微缩定格动画</sub>
     </td>
   </tr>
 </table>
@@ -218,7 +261,7 @@ git clone https://github.com/liangfeiiiii/feis-happywan-prompt.git
 
 ## 官方参考来源
 
-本技能的参数红线、全能参考语法、精准时序编辑规范、12 种特殊运镜、武戏激发词、12 组非写实风格与方言三轨声音体系，均完整研读并提炼自 HappyWan 官方文档，感谢官方团队整理的详尽指南：
+本技能的参数红线、全能参考语法、精准时序编辑规范、12 种特殊运镜、武戏激发词、12 组非写实风格与方言三轨声音体系，均完整研读并提炼自 HappyWan 官方文档，画廊展示首帧均取自官方演示视频，感谢官方团队整理的详尽指南：
 
 - **HappyWan 官方模型使用指南（钉钉文档）**：<https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE?utm_scene=team_space>
 
@@ -229,12 +272,12 @@ git clone https://github.com/liangfeiiiii/feis-happywan-prompt.git
 ```text
 feis-happywan-prompt/
 ├── SKILL.md                                # AI Agent 核心技能指令、顶层公式与交付前自检
-├── README.md                               # 项目说明、2×4 实战画廊、场景路由与安装指南
-├── index.html                              # GitHub Pages 在线交互画廊（分类筛选 + 一键复制）
+├── README.md                               # 项目说明、16 组真实首帧画廊、场景路由与安装指南
+├── index.html                              # GitHub Pages 在线斜向瀑布流画廊（分类筛选 + 一键复制）
 ├── LICENSE                                 # MIT 开源协议
-├── assets/                                 # 画廊 Hero 大图与 8 张 16:9 导演分镜封面卡
-│   ├── gallery-hero.png
-│   └── card-01.png ~ card-08.png
+├── assets/
+│   ├── gallery-hero.png                    # 在线瀑布流展厅首屏大片
+│   └── posters/                            # 16 张 HappyWan 官方演示视频真实首帧（960px 优化版）
 ├── examples/                               # 8 篇独立实战范例（白话输入 → 完整提示词 → 拆解）
 │   ├── 01-palace-drama-45s.md              # 45 秒雪夜宫斗短剧直出（已实测）
 │   ├── 02-wuxia-duel-30s.md                # 30 秒芦苇湖岸冷兵器 1v1 武戏
